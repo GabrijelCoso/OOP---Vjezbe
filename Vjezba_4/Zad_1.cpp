@@ -38,15 +38,11 @@ void print_vector(vector<int> &brojevi){
 }
 
 int count_negative(const vector<int>& brojevi) {
-    return count_if(brojevi.begin(), brojevi.end(), [](int x) {
-        return x < 0;
-    });
+    return count_if(brojevi.begin(), brojevi.end(), [](int x) {return x < 0;});
 }
 
 void first_multiple(const vector<int>& brojevi, int k) {
-    auto it = find_if(brojevi.begin(), brojevi.end(), [k](int x) {
-        return x % k == 0;
-    });
+    auto it = find_if(brojevi.begin(), brojevi.end(), [k](int x) {return x % k == 0;});
 
     if (it != brojevi.end()) {
         cout << "Prvi visekratnik: " << *it << " (pozicija " << distance(brojevi.begin(), it) << ")" << endl;
@@ -65,19 +61,14 @@ void print_min_max(const vector<int>& brojevi) {
     auto min_it = min_element(brojevi.begin(), brojevi.end());
     auto max_it = max_element(brojevi.begin(), brojevi.end());
 
-    cout << "min " << *min_it
-         << " (pozicija " << distance(brojevi.begin(), min_it) << "), ";
+    cout << "min " << *min_it << " (pozicija " << distance(brojevi.begin(), min_it) << "), ";
 
-    cout << "max " << *max_it
-         << " (pozicija " << distance(brojevi.begin(), max_it) << ")" << endl;
+    cout << "max " << *max_it << " (pozicija " << distance(brojevi.begin(), max_it) << ")" << endl;
 }
 
 void remove_multiples(vector<int>& brojevi, int k) {
     brojevi.erase(
-        remove_if(brojevi.begin(), brojevi.end(), [k](int x) {
-            return x % k == 0;
-        }),
-        brojevi.end()
+            remove_if(brojevi.begin(), brojevi.end(), [k](int x) {return x % k == 0;}), brojevi.end()
     );
 }
 
