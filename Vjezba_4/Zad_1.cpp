@@ -81,8 +81,10 @@ int main(){
     input_vector(brojevi);
     print_vector(brojevi);
     
-    cout << "Unesi broj k:" << " ";
-    cin >> k;
+    do {
+        cout << "Unesi broj k:" << " ";
+        cin >> k;
+    } while (k <= 0);
     
     cout << "negativnih: " << count_negative(brojevi) << endl;
 
